@@ -1,0 +1,34 @@
+/* Starry-night background canvas (assets/js/starry-sky.js) + readability scrim.
+   The canvas is drawn on About and the category/tag pages.
+   Writeups, Logs, Archives and posts use the plain charcoal background from journal.css. */
+html { background: #0a1230; }
+
+#starry-sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+#starry-sky.is-ready { opacity: 1; }
+
+/* Static dark vignette so text stays readable over the bright swirls */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(5, 8, 25, 0.5) 100%),
+    linear-gradient(180deg, rgba(5, 8, 25, 0.25), rgba(5, 8, 25, 0.45));
+}
+
+/* Posts: plain background for reading */
+html:has(body.post-page),
+body.post-page { background: var(--c-bg, #101014); }
+body.post-page::after { display: none; }
+body.post-page #starry-sky { display: none; }

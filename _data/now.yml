@@ -1,0 +1,12 @@
+# Current focus: shown on the homepage under "What I'm working on".
+# Edit freely. Both entries come from the About page ("01 / In practice").
+
+note: >-
+  Learning to show up even when motivation takes a day off, and documenting what I learn,
+  mistakes and messy parts included.
+
+areas:
+  - label: Technical
+    text: Blue teaming and defensive security
+  - label: Personal
+    text: Building self-confidence, self-trust, and consistency

@@ -1,0 +1,31 @@
+{%- comment -%}
+  A short plain-text excerpt for a post or log note.
+  Uses `description` from front matter when present; otherwise the first real
+  paragraph of the body (skipping image-only paragraphs and short labels).
+
+  Arguments:
+    doc:   the post/document (required)
+    words: maximum words (default 28)
+{%- endcomment -%}
+{%- assign _doc = include.doc -%}
+{%- assign _words = include.words | default: 28 -%}
+{%- assign _excerpt = '' -%}
+{%- if _doc.description -%}
+  {%- assign _excerpt = _doc.description | strip_html | normalize_whitespace -%}
+{%- else -%}
+  {%- comment -%}
+    A page can be rendered before the document it lists (tab pages vs. the _logs collection),
+    in which case `content` is still Markdown; convert it so paragraphs can be found.
+  {%- endcomment -%}
+  {%- assign _html = _doc.content -%}
+  {%- unless _html contains '<p>' -%}{%- assign _html = _html | markdownify -%}{%- endunless -%}
+  {%- assign _paras = _html | split: '<p>' -%}
+  {%- for _p in _paras offset: 1 -%}
+    {%- assign _t = _p | split: '</p>' | first | strip_html | normalize_whitespace | strip -%}
+    {%- if _t.size > 80 -%}
+      {%- assign _excerpt = _t -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{{- _excerpt | truncatewords: _words, '…' -}}

@@ -1,0 +1,87 @@
+---
+layout: default
+---
+
+{% include lang.html %}
+
+{%- comment -%}
+  Rendered from the _logs collection at build time, newest first.
+  journal-filter.js adds search (title, excerpt, tags, topic).
+{%- endcomment -%}
+{% assign logs_sorted = site.logs | sort: 'date' | reverse %}
+
+<article class="px-1 logs-page jr kb" data-filter-root data-filter-params="topic" data-filter-noun="log" data-filter-nouns="logs">
+  <header class="pg-head">
+    <h1 class="pg-head__title">Technical Logs</h1>
+    <p class="pg-head__desc" data-typewriter>Learning notes and technical discoveries, written as they happen.</p>
+  </header>
+
+  <div class="jr-toolbar kb-toolbar" data-filter-controls hidden>
+    <div class="jr-search">
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <label class="visually-hidden" for="kb-search">Search logs</label>
+      <input
+        id="kb-search"
+        type="search"
+        data-filter-search
+        placeholder="Search logs"
+        autocomplete="off"
+        spellcheck="false"
+      >
+    </div>
+  </div>
+
+  <div class="jr-status is-idle">
+    <p class="jr-status__count" data-filter-count aria-live="polite">{{ logs_sorted.size }} logs</p>
+    <button type="button" class="jr-clear" data-filter-clear hidden>Show all logs</button>
+  </div>
+
+  <ul class="kb-list">
+    {% for log in logs_sorted %}
+      {% assign topic = log.categoryLabel | default: log.category %}
+      {% capture read_min %}{% include read-minutes.html doc=log %}{% endcapture %}
+      {% capture excerpt %}{% include post-excerpt.html doc=log words=30 %}{% endcapture %}
+      {% capture search_text -%}
+        {{ log.title }} {{ excerpt | strip }} {{ log.tags | join: ' ' }} {{ topic }}
+      {%- endcapture %}
+      <li class="kb-item" data-item data-topic="{{ log.category | slugify }}" data-search="{{ search_text | strip_newlines | downcase | escape }}">
+        <article class="kb-entry" aria-labelledby="kb-{{ forloop.index }}">
+          <div class="kb-entry__body">
+            {% if topic %}<p class="kb-entry__kicker">{{ topic }}</p>{% endif %}
+            <h2 class="kb-entry__title" id="kb-{{ forloop.index }}">
+              <a href="{{ log.url | relative_url }}">{{ log.title | strip }}</a>
+            </h2>
+            <p class="kb-entry__excerpt">{{ excerpt | strip }}</p>
+            <p class="kb-entry__meta">
+              <time datetime="{{ log.date | date_to_xmlschema }}">{{ log.date | date: '%b %-d, %Y' }}</time>
+              <span aria-hidden="true">&middot;</span>
+              <span>{{ read_min }} min</span>
+            </p>
+          </div>
+
+          {% if log.cover %}
+            <div class="kb-entry__thumb">
+              <img data-plain-img src="{{ log.cover | relative_url }}" alt="" loading="lazy" decoding="async" width="320" height="200">
+            </div>
+          {% else %}
+            <div class="kb-entry__thumb kb-entry__thumb--none" aria-hidden="true">
+              <span>{{ topic | slice: 0, 2 }}</span>
+            </div>
+          {% endif %}
+        </article>
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% if logs_sorted.size == 0 %}
+    <p class="jr-empty">No logs yet.</p>
+  {% endif %}
+
+  <div class="jr-empty" data-filter-empty hidden>
+    <p class="jr-empty__title">No logs match that.</p>
+    <button type="button" class="jr-clear" data-filter-clear>Clear search</button>
+  </div>
+</article>
+
+<script src="{{ '/assets/js/journal-filter.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/typewriter.js' | relative_url }}" defer></script>

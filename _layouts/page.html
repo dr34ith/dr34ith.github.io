@@ -1,0 +1,23 @@
+---
+layout: default
+---
+
+{% include lang.html %}
+
+<article class="px-1{% if page.layout == 'archives' %} archives-page{% endif %}{% if page.custom_header %} jr-page{% endif %}">
+  {% if page.custom_header %}
+    {% comment %} The page renders its own <h1> inside a .pg-head block. {% endcomment %}
+    {{ content }}
+  {% elsif page.layout == 'page' or page.collection == 'tabs' %}
+    {% assign tab_key = page.title | downcase %}
+    {% assign title = site.data.locales[lang].tabs[tab_key] | default: page.title %}
+    <h1 class="dynamic-title">
+      {{ title }}
+    </h1>
+    <div class="content">
+      {{ content }}
+    </div>
+  {% else %}
+    {{ content }}
+  {% endif %}
+</article>

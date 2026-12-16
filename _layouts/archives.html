@@ -1,0 +1,121 @@
+---
+layout: page
+# Chronological archive of writeups and milestones (_data/milestones.yml).
+---
+
+{% include lang.html %}
+
+{% assign a_posts = site.posts | where_exp: 'item', 'item.hidden != true' %}
+{% assign a_miles = site.data.milestones | default: empty %}
+
+{%- comment -%}
+  Posts carry Time dates and milestones carry Date values, which can't be compared directly,
+  so both are merged through a sortable string key: YYYYMMDDHHMM|kind|index.
+{%- endcomment -%}
+{% assign keys = '' | split: '' %}
+{% for p in a_posts %}
+  {% capture k %}{{ p.date | date: '%Y%m%d%H%M' }}|p|{{ forloop.index0 }}{% endcapture %}
+  {% assign keys = keys | push: k %}
+{% endfor %}
+{% for m in a_miles %}
+  {% capture k %}{{ m.date | date: '%Y%m%d' }}2359|m|{{ forloop.index0 }}{% endcapture %}
+  {% assign keys = keys | push: k %}
+{% endfor %}
+{% assign keys = keys | sort | reverse %}
+
+{%- comment -%} Years (newest first) and how many entries each holds. {%- endcomment -%}
+{% assign years = '' | split: '' %}
+{% for key in keys %}
+  {% assign y = key | slice: 0, 4 %}
+  {% unless years contains y %}{% assign years = years | push: y %}{% endunless %}
+{% endfor %}
+
+{% if keys.size > 0 %}
+  {% assign oldest = keys | last %}
+  {% assign oldest_parts = oldest | split: '|' %}
+  {% assign oldest_idx = oldest_parts[2] | plus: 0 %}
+  {% if oldest_parts[1] == 'm' %}{% assign since = a_miles[oldest_idx].date %}{% else %}{% assign since = a_posts[oldest_idx].date %}{% endif %}
+{% endif %}
+
+<div id="archives" class="jr ar">
+  <header class="pg-head ar-head">
+    <h1 class="pg-head__title">Archives</h1>
+    {% if keys.size > 0 %}
+      <p class="pg-head__desc">
+        {{ a_posts.size }} {% if a_posts.size == 1 %}writeup{% else %}writeups{% endif %}
+        {%- if a_miles.size > 0 %} and {{ a_miles.size }} {% if a_miles.size == 1 %}milestone{% else %}milestones{% endif %}{% endif %}
+        since {{ since | date: '%B %Y' }}.
+      </p>
+    {% endif %}
+
+    {% if years.size > 1 %}
+      <nav class="ar-years" aria-label="Jump to year">
+        {% for y in years %}<a href="#y-{{ y }}">{{ y }}</a>{% endfor %}
+      </nav>
+    {% endif %}
+  </header>
+
+  {% for y in years %}
+    {% assign y_count = 0 %}
+    {% for key in keys %}
+      {% assign ky = key | slice: 0, 4 %}
+      {% if ky == y %}{% assign y_count = y_count | plus: 1 %}{% endif %}
+    {% endfor %}
+
+    <section class="ar-year" id="y-{{ y }}" aria-labelledby="ar-y-{{ y }}">
+      <div class="ar-year__aside">
+        <h2 class="ar-year__label" id="ar-y-{{ y }}">{{ y }}</h2>
+        <p class="ar-year__count">{{ y_count }} {% if y_count == 1 %}entry{% else %}entries{% endif %}</p>
+      </div>
+
+      <div class="ar-year__body">
+        {% assign cur_month = '' %}
+        {% for key in keys %}
+          {% assign ky = key | slice: 0, 4 %}
+          {% if ky != y %}{% continue %}{% endif %}
+
+          {% assign parts = key | split: '|' %}
+          {% assign idx = parts[2] | plus: 0 %}
+          {% if parts[1] == 'm' %}
+            {% assign e = a_miles[idx] %}
+            {% assign e_type = 'milestone' %}
+            {% assign e_meta = e.note %}
+            {% assign e_url = e.url %}
+          {% else %}
+            {% assign e = a_posts[idx] %}
+            {% assign e_type = 'writeup' %}
+            {% assign e_meta = e.categories | join: ' · ' %}
+            {% assign e_url = e.url | relative_url %}
+          {% endif %}
+          {% assign e_month = e.date | date: '%m' %}
+
+          {% if e_month != cur_month %}
+            {% unless cur_month == '' %}</ol>{% endunless %}
+            <h3 class="ar-month" id="m-{{ y }}-{{ e_month }}">{{ e.date | date: '%B' }}</h3>
+            <ol class="ar-list">
+            {% assign cur_month = e_month %}
+          {% endif %}
+
+          {% if e_url and e_url != '' %}{% assign tag = 'a' %}{% else %}{% assign tag = 'div' %}{% endif %}
+          <li class="ar-entry ar-entry--{{ e_type }}">
+            <{{ tag }} class="ar-entry__link"{% if tag == 'a' %} href="{{ e_url }}"{% endif %}>
+              <time class="ar-entry__date" datetime="{{ e.date | date: '%Y-%m-%d' }}" data-df="DD">{{ e.date | date: '%d' }}</time>
+              <span class="ar-entry__main">
+                <span class="ar-entry__title">{{ e.title | strip }}</span>
+                {% if e_meta and e_meta != '' %}<span class="ar-entry__meta">{{ e_meta }}</span>{% endif %}
+              </span>
+              {% if e_type == 'milestone' %}
+                <span class="ar-entry__type"><i class="fas fa-trophy" aria-hidden="true"></i> Milestone</span>
+              {% endif %}
+            </{{ tag }}>
+          </li>
+        {% endfor %}
+        </ol>
+      </div>
+    </section>
+  {% endfor %}
+
+  {% if keys.size == 0 %}
+    <p class="jr-empty">Nothing has been published yet.</p>
+  {% endif %}
+</div>

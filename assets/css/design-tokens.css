@@ -1,0 +1,82 @@
+/* =====================================================================
+   DREAITH: DESIGN TOKENS
+   Loaded on every page (see _includes/head.html). This file only defines
+   custom properties, so it changes nothing visually by itself; pages opt in
+   by using the variables. Consumers: landing.css (homepage), journal.css
+   (every other page), writeup-enhance.css (posts).
+
+   Breakpoints (media queries can't read custom properties, so use these
+   values directly):
+     sm  30rem  / 480px     md  48rem  / 768px
+     lg  64rem  / 1024px    xl  100rem / 1600px
+   ===================================================================== */
+
+:root {
+  /* ---- colour ---- */
+  --c-bg: #101014;          /* page */
+  --c-bg-2: #17171f;        /* secondary background, hover fills, footer */
+  --c-surface: #1e1d28;     /* raised surfaces */
+  --c-text: #f1eff7;        /* primary text      ~16:1 on --c-bg */
+  --c-text-2: #a5a1b3;      /* secondary text    ~7.5:1 */
+  --c-text-3: #8f8a9f;      /* metadata          ~5.5:1 */
+  --c-accent: #a78bfa;      /* purple: accents only, never large fills */
+  --c-accent-2: #77c9e8;    /* cyan: technical details, focus rings */
+  --c-red: #f0525f;         /* cap red: a few personal touches on the homepage (5.5:1 on --c-bg) */
+  --c-border: #34303f;
+  --c-border-soft: #26232f;
+  --c-ok: #6ee7a8;          /* difficulty: easy */
+  --c-mid: #f5c46b;         /* difficulty: medium */
+  --c-hard: #f59a9a;        /* difficulty: hard */
+
+  /* ---- type ---- */
+  --f-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --f-body: 'Public Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'Red Hat Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --fs-2xs: 0.75rem;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+  --fs-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --fs-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --fs-display: clamp(2.5rem, 1.7rem + 3.8vw, 4.5rem);
+
+  --lh-tight: 1.1;
+  --lh-snug: 1.35;
+  --lh-body: 1.65;
+
+  /* ---- space (4px base) ---- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --section-y: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+
+  /* ---- shape ---- */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --sh-raise: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+
+  /* ---- layout ---- */
+  --container: 72rem;
+  --container-text: 44rem;  /* comfortable reading measure */
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 2.5rem);
+  --header-h: 4rem;
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 150ms var(--ease);
+  --t-base: 250ms var(--ease);
+}
+
+@media (min-width: 100rem) {
+  :root { --container: 80rem; }
+}

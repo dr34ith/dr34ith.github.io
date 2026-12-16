@@ -1,0 +1,167 @@
+---
+layout: compress
+---
+
+<!doctype html>
+
+{% include origin-type.html %}
+{% include lang.html %}
+
+{%- comment -%}
+  Homepage: header · hero · footer.
+  Content comes from _config.yml; nothing is hard-coded
+  except the hero copy.
+{%- endcomment -%}
+{% assign github_url = '' %}
+{% assign ctftime_url = '' %}
+{% for link in site.social.links %}
+  {% if link contains 'github.com' %}{% assign github_url = link %}{% endif %}
+  {% if link contains 'ctftime.org' %}{% assign ctftime_url = link %}{% endif %}
+{% endfor %}
+
+<html
+  lang="{{ page.lang | default: site.alt_lang | default: site.lang }}"
+  {% if site.theme_mode == 'light' or site.theme_mode == 'dark' -%}
+    data-bs-theme="{{ site.theme_mode }}"
+  {%- endif -%}
+>
+  {% include head.html lang=lang %}
+
+  <body class="dl">
+    <script>document.documentElement.classList.add('dl-js');</script>
+
+    <a class="dl-skip" href="#main">Skip to content</a>
+
+    <!-- ============ Header ============ -->
+    <header class="dl-header" data-header>
+      <div class="dl-container dl-header__inner">
+        <a href="{{ '/' | relative_url }}" class="dl-wordmark" aria-label="{{ site.title }}, home">
+          <span class="dl-wordmark__head">Dre</span><span class="dl-wordmark__tail">aith</span>
+        </a>
+
+        <button class="dl-menu-btn" type="button" aria-expanded="false" aria-controls="dl-nav" data-menu-btn>
+          <span class="dl-menu-btn__bars" aria-hidden="true"></span>
+          <span class="dl-sr">Menu</span>
+        </button>
+
+        <nav id="dl-nav" class="dl-nav" aria-label="Primary" data-nav>
+          <ul class="dl-nav__links">
+            <li><a href="{{ '/' | relative_url }}" aria-current="page">Home</a></li>
+            <li><a href="{{ '/writeups/' | relative_url }}">Writeups</a></li>
+            <li><a href="{{ '/logs/' | relative_url }}">Logs</a></li>
+            <li><a href="{{ '/archives/' | relative_url }}">Archives</a></li>
+            <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+          </ul>
+          <ul class="dl-nav__ext">
+            {% if github_url != '' %}
+              <li>
+                <a href="{{ github_url }}" target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-github" aria-hidden="true"></i><span class="dl-nav__ext-label">GitHub</span>
+                  <span class="dl-sr"> (opens in a new tab)</span>
+                </a>
+              </li>
+            {% endif %}
+            {% if ctftime_url != '' %}
+              <li>
+                <a href="{{ ctftime_url }}" target="_blank" rel="noopener noreferrer">
+                  <i class="fas fa-flag-checkered" aria-hidden="true"></i><span class="dl-nav__ext-label">CTFtime</span>
+                  <span class="dl-sr"> (opens in a new tab)</span>
+                </a>
+              </li>
+            {% endif %}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <!-- ============ Hero ============ -->
+      <section class="dl-hero" aria-labelledby="dl-hero-title">
+        <div class="dl-container dl-hero__grid">
+          <div class="dl-hero__intro">
+            <p class="dl-prompt"><span class="dl-prompt__user">dreaith@journal:</span><span class="dl-prompt__sep">~$</span> whoami</p>
+            <h1 id="dl-hero-title" class="dl-hero__title" data-typewriter>Hello, I'm Dreaith.</h1>
+            <p class="dl-hero__sub">I learn by trying, exploring, building, failing and <span class="dl-mark">breaking things</span>.</p>
+            <p class="dl-hero__desc">
+              A creative student keeping a journal of CTF challenges, technical discoveries,
+              experiments, and everything learned in between.
+            </p>
+
+            <div class="dl-hero__actions">
+              <a href="{{ '/writeups/' | relative_url }}" class="dl-btn dl-btn--primary">Explore Writeups</a>
+              <a href="{{ '/logs/' | relative_url }}" class="dl-btn dl-btn--quiet">
+                Explore Logs <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+
+          </div>
+
+          <figure class="dl-hero__portrait">
+            <!-- Pixel paint splashes behind the picture (decorative) -->
+            <svg class="dl-splash dl-splash--a" aria-hidden="true" focusable="false" viewBox="0 0 40 40" shape-rendering="crispEdges"><path fill="currentColor" d="M15 2h2v1h-2zM23 2h2v1h-2zM15 3h3v1h-3zM23 3h2v1h-2zM14 4h1v1h-1zM16 4h1v1h-1zM31 5h1v1h-1zM26 7h2v1h-2zM25 8h3v1h-3zM24 9h4v1h-4zM31 9h1v1h-1zM7 10h2v1h-2zM23 10h5v1h-5zM34 10h1v1h-1zM8 11h3v1h-3zM22 11h6v1h-6zM9 12h4v1h-4zM14 12h13v1h-13zM9 13h18v1h-18zM10 14h19v1h-19zM11 15h18v1h-18zM3 16h1v1h-1zM6 16h23v1h-23zM3 17h27v1h-27zM4 18h26v1h-26zM3 19h1v1h-1zM6 19h27v1h-27zM4 20h2v1h-2zM8 20h28v1h-28zM4 21h2v1h-2zM12 21h26v1h-26zM2 22h2v1h-2zM12 22h22v1h-22zM2 23h2v1h-2zM13 23h20v1h-20zM14 24h20v1h-20zM14 25h21v1h-21zM14 26h14v1h-14zM29 26h7v1h-7zM15 27h14v1h-14zM15 28h14v1h-14zM15 29h14v1h-14zM35 29h2v1h-2zM15 30h8v1h-8zM24 30h6v1h-6zM35 30h2v1h-2zM15 31h3v1h-3zM19 31h4v1h-4zM26 31h4v1h-4zM19 32h4v1h-4zM27 32h3v1h-3zM19 33h4v1h-4zM29 33h1v1h-1zM16 34h2v1h-2zM20 34h3v1h-3zM16 35h2v1h-2zM20 35h3v1h-3zM21 36h2v1h-2zM21 37h1v1h-1z"/></svg>
+            <svg class="dl-splash dl-splash--b" aria-hidden="true" focusable="false" viewBox="0 0 28 28" shape-rendering="crispEdges"><path fill="currentColor" d="M10 2h1v1h-1zM16 2h1v1h-1zM7 4h1v1h-1zM7 5h2v1h-2zM16 5h1v1h-1zM8 6h2v1h-2zM15 6h2v1h-2zM8 7h3v1h-3zM15 7h2v1h-2zM9 8h3v1h-3zM14 8h4v1h-4zM9 9h3v1h-3zM13 9h5v1h-5zM10 10h9v1h-9zM9 11h10v1h-10zM1 12h2v1h-2zM8 12h11v1h-11zM1 13h2v1h-2zM7 13h11v1h-11zM5 14h18v1h-18zM25 14h1v1h-1zM3 15h23v1h-23zM2 16h25v1h-25zM2 17h7v1h-7zM11 17h17v1h-17zM13 18h11v1h-11zM14 19h4v1h-4zM19 19h5v1h-5zM3 20h1v1h-1zM15 20h3v1h-3zM21 20h4v1h-4zM3 21h2v1h-2zM16 21h3v1h-3zM25 21h1v1h-1zM3 22h2v1h-2zM16 22h3v1h-3zM17 23h2v1h-2zM18 24h1v1h-1z"/></svg>
+            <div class="dl-pfp">
+              <img
+                class="dl-pfp__pixel"
+                src="{{ '/assets/img/avatar-pixel.png' | relative_url }}"
+                alt="Pixel-art portrait of Dreaith in a red cap, looking down at a phone"
+                width="56" height="56"
+                fetchpriority="high"
+              >
+              <img
+                class="dl-pfp__photo"
+                src="{{ site.avatar | relative_url }}"
+                alt=""
+                width="512" height="512"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="dl-pfp__cap" aria-hidden="true">
+              <span>dreaith.png</span><span>56&times;56</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============ Footer ============ -->
+    <footer class="dl-footer">
+      <div class="dl-container dl-footer__grid">
+        <div class="dl-footer__about">
+          <a href="{{ '/' | relative_url }}" class="dl-wordmark" aria-label="{{ site.title }}, home">
+            <span class="dl-wordmark__head">Dre</span><span class="dl-wordmark__tail">aith</span>
+          </a>
+          <p>A personal technical journal: CTF writeups, security notes, and what I learn along the way.</p>
+        </div>
+
+        <nav class="dl-footer__col" aria-label="Footer">
+          <h2 class="dl-footer__label">Journal</h2>
+          <ul>
+            <li><a href="{{ '/writeups/' | relative_url }}">Writeups</a></li>
+            <li><a href="{{ '/logs/' | relative_url }}">Logs</a></li>
+            <li><a href="{{ '/archives/' | relative_url }}">Archives</a></li>
+            <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="dl-footer__col">
+          <h2 class="dl-footer__label">Elsewhere</h2>
+          <ul>
+            {% if github_url != '' %}<li><a href="{{ github_url }}" target="_blank" rel="noopener noreferrer">GitHub<span class="dl-sr"> (opens in a new tab)</span></a></li>{% endif %}
+            {% if ctftime_url != '' %}<li><a href="{{ ctftime_url }}" target="_blank" rel="noopener noreferrer">CTFtime<span class="dl-sr"> (opens in a new tab)</span></a></li>{% endif %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="dl-container dl-footer__base">
+        <span>&copy; <span data-year>{{ 'now' | date: '%Y' }}</span> {{ site.social.name }}</span>
+        <span>Built with Jekyll &amp; Chirpy</span>
+      </div>
+    </footer>
+
+    <script src="{{ '/assets/js/landing.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/typewriter.js' | relative_url }}" defer></script>
+  </body>
+</html>

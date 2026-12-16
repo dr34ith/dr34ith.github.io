@@ -1,0 +1,502 @@
+/* =====================================================================
+   WRITEUP POSTS: reading experience
+   Scoped to body.writeup-active (added by writeup-enhance.js on post pages).
+   Colours and type come from design-tokens.css; the shell comes from journal.css.
+   ===================================================================== */
+
+body.writeup-active {
+  --wp-text: #dcd8e6;        /* body copy: softer than headings, ~12:1 on --c-bg */
+  --wp-code-bg: #14141b;
+}
+
+html:has(body.post-page.writeup-active),
+html body.post-page.writeup-active { background: var(--c-bg) !important; }
+
+body.writeup-active #main-wrapper,
+body.writeup-active #main-wrapper > .container,
+body.writeup-active #tail-wrapper { background: transparent !important; }
+
+body.writeup-active .post-layout {
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: var(--s-6);
+}
+
+/* ---------- article ---------- */
+body.writeup-active .post-article {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding-top: var(--s-4);
+}
+
+body.writeup-active .post-head__kicker {
+  margin: var(--s-5) 0 var(--s-3);
+  font-family: var(--f-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-red);
+}
+
+body.writeup-active .post-head__kicker a {
+  color: inherit !important;
+  background: none !important;
+  text-decoration: none;
+}
+
+body.writeup-active .post-head__kicker a:hover { color: var(--c-text) !important; }
+
+body.writeup-active .post-article header h1 {
+  margin-top: 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+  color: var(--c-text);
+  text-shadow: none;
+  text-wrap: balance;
+}
+
+body.writeup-active .post-desc {
+  color: var(--c-text-2);
+  font-size: var(--fs-md);
+}
+
+body.writeup-active .post-article header .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  margin-top: var(--s-4);
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--c-border-soft);
+  border-bottom: 1px solid var(--c-border-soft);
+  font-family: var(--f-mono);
+  font-size: var(--fs-xs);
+  color: var(--c-text-3) !important;
+}
+
+body.writeup-active .post-article header .post-meta em { font-style: normal; color: var(--c-text-2); }
+body.writeup-active .post-article header .post-meta > span > span,
+body.writeup-active .post-article header .post-meta time { color: var(--c-text-2); }
+
+body.writeup-active .post-meta__reading {
+  display: inline-flex !important;
+  margin: 0 !important;
+}
+
+body.writeup-active .post-meta__facts {
+  display: inline-flex;
+  gap: 1.1rem;
+  align-items: center;
+}
+
+body.writeup-active .post-meta__facts span { color: var(--c-text-2); }
+body.writeup-active .post-meta__facts .jr-diff { line-height: 1; }
+
+body.writeup-active .post-article header .post-meta > div.mt-3 { flex-basis: 100%; order: 10; }
+
+/* body copy */
+body.writeup-active .post-article .content {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--wp-text);
+}
+
+body.writeup-active .post-article .content p,
+body.writeup-active .post-article .content li {
+  color: var(--wp-text);
+  letter-spacing: 0;
+}
+
+body.writeup-active .post-article .content :is(h2, h3, h4) {
+  font-family: var(--f-display);
+  color: var(--c-text) !important;
+  text-shadow: none;
+  scroll-margin-top: 4.5rem;
+}
+
+body.writeup-active .post-article .content :is(h2, h3, h4) a { color: inherit !important; }
+
+body.writeup-active .post-article .content h2 {
+  margin-top: var(--s-7);
+  padding: var(--s-5) 0 0;
+  border: 0;
+  border-top: 1px solid var(--c-border);
+  border-image: none;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+body.writeup-active .post-article .content h3 {
+  margin-top: var(--s-6);
+  padding-left: 0;
+  border-left: 0;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+
+body.writeup-active .post-article .content h3::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.6rem 0.15rem 0;
+  border-radius: 2px;
+  background: var(--c-accent);
+  vertical-align: middle;
+}
+
+body.writeup-active .post-article .content h4 {
+  font-size: var(--fs-md);
+  color: var(--c-text-2) !important;
+}
+
+body.writeup-active .post-article .content a:not(.btn):not(.anchor):not(.popup):not(.img-link) {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-decoration-color: rgb(167 139 250 / 40%);
+  text-underline-offset: 3px;
+  border-bottom: 0;
+  background: none;
+}
+
+body.writeup-active .post-article .content a:not(.btn):not(.anchor):not(.popup):not(.img-link):hover {
+  color: var(--c-text);
+  text-decoration-color: var(--c-text);
+}
+
+/* inline + block code (Chirpy strips the <pre> from highlighted blocks, so exclude .highlight too) */
+body.writeup-active .post-article .content :not(pre):not(.highlight) > code {
+  padding: 0.12em 0.4em;
+  border-radius: 4px;
+  background: rgb(167 139 250 / 10%);
+  color: #d9ccff;
+  font-size: 0.88em;
+}
+
+body.writeup-active .post-article .content div[class^='language-'],
+body.writeup-active .post-article .content div[class*=' language-'] {
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-md);
+  background: var(--wp-code-bg);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+body.writeup-active .post-article .content .code-header {
+  background: #191921;
+  border-bottom: 1px solid var(--c-border-soft);
+  font-family: var(--f-mono);
+}
+
+body.writeup-active .post-article .content .highlight,
+body.writeup-active .post-article .content .highlight pre {
+  background: var(--wp-code-bg) !important;
+  font-family: var(--f-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+/* Rouge tags characters it can't lex (e.g. PowerShell's `>`) as .err; the theme paints those
+   as dark-on-red boxes, which reads like a mistake in the writeup. Show them as plain code. */
+body.writeup-active .post-article .content .highlight .err {
+  color: inherit;
+  background: none;
+}
+
+/* quotes, tables, images */
+body.writeup-active .post-article .content blockquote {
+  margin: var(--s-5) 0;
+  padding: var(--s-3) var(--s-4);
+  border-left: 3px solid var(--c-accent-2);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  background: var(--c-bg-2);
+  color: var(--c-text-2);
+}
+
+body.writeup-active .post-article .content blockquote p { color: var(--c-text-2); }
+
+body.writeup-active .post-article .content table {
+  font-size: var(--fs-sm);
+}
+
+body.writeup-active .post-article .content thead th {
+  font-family: var(--f-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-2);
+  border-bottom: 1px solid var(--c-border) !important;
+}
+
+body.writeup-active .post-article .content img:not(.no-border) {
+  border-radius: var(--r-md);
+  border: 1px solid var(--c-border-soft);
+}
+
+body.writeup-active ::selection { background: rgb(167 139 250 / 32%); color: #fff; }
+
+/* tail: categories, tags, license */
+body.writeup-active .post-tail-wrapper {
+  margin-top: var(--s-7);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--c-border);
+  font-family: var(--f-mono);
+  font-size: var(--fs-xs);
+}
+
+body.writeup-active .post-tail-wrapper .post-tag {
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--c-text-2) !important;
+  font-family: var(--f-mono);
+  font-size: var(--fs-2xs);
+}
+
+body.writeup-active .post-tail-wrapper .post-tag:hover {
+  border-color: var(--c-accent);
+  color: var(--c-text) !important;
+  background: transparent;
+}
+
+/* related posts + prev/next */
+body.writeup-active #related-posts > h3,
+body.writeup-active #related-posts .panel-heading {
+  font-family: var(--f-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-text-3);
+}
+
+body.writeup-active #related-posts .card {
+  background: var(--c-bg-2);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-md);
+  box-shadow: none;
+  transition: border-color var(--t-fast);
+}
+
+body.writeup-active #related-posts .card:hover { border-color: var(--c-border); }
+body.writeup-active #related-posts .card-title { font-family: var(--f-display); color: var(--c-text); }
+
+body.writeup-active .post-navigation .btn {
+  background: var(--c-bg-2);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-md);
+  color: var(--c-text);
+  transition: border-color var(--t-fast);
+}
+
+body.writeup-active .post-navigation .btn:hover { border-color: var(--c-accent); }
+
+body.writeup-active .post-navigation .btn::before {
+  font-family: var(--f-mono);
+  color: var(--c-text-3);
+}
+
+/* ---------- reading progress ---------- */
+body.writeup-active #reading-progress {
+  background: var(--c-accent);
+  box-shadow: none;
+}
+
+/* ---------- outline panel (desktop) ---------- */
+body.writeup-active #panel-wrapper > .access,
+body.writeup-active #panel-wrapper section,
+body.writeup-active .writeup-toc-panel {
+  background: transparent !important;
+  border: 0;
+}
+
+/* _post.scss forces a pink heading with !important; match the other pages */
+body.post-page.writeup-active #panel-wrapper.post-panel #access-lastmod .panel-heading { color: var(--c-text-3) !important; }
+
+.writeup-toc-panel {
+  position: sticky;
+  top: 4.5rem;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  margin-top: var(--s-6);
+  padding: 0 0 var(--s-4);
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border) transparent;
+}
+
+.writeup-toc-panel::-webkit-scrollbar { width: 3px; }
+.writeup-toc-panel::-webkit-scrollbar-thumb { background: var(--c-border); border-radius: 3px; }
+
+.writeup-toc-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  font-family: var(--f-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-text-3);
+}
+
+.writeup-toc-heading i { font-size: 0.68rem; }
+
+.writeup-toc-nav { padding: 0; }
+
+.writeup-toc-nav .wtoc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--c-border-soft);
+}
+
+.writeup-toc-nav .wtoc-item { position: relative; }
+
+.writeup-toc-nav .wtoc-link {
+  display: block;
+  margin-left: -1px;
+  padding: 0.3rem 0.5rem 0.3rem 0.9rem;
+  border-left: 1px solid transparent;
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: var(--c-text-3);
+  text-decoration: none;
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+
+.writeup-toc-nav .wtoc-link:hover { color: var(--c-text); }
+
+.writeup-toc-nav .wtoc-link.active {
+  color: var(--c-text);
+  border-left-color: var(--c-accent);
+  font-weight: 500;
+}
+
+.writeup-toc-nav .wtoc-sub { list-style: none; padding: 0; margin: 0; }
+.writeup-toc-nav .wtoc-sub .wtoc-link { padding-left: 1.6rem; font-size: var(--fs-2xs); }
+
+/* ---------- outline drawer (mobile) ---------- */
+.writeup-mobile-toc-toggle {
+  display: none;
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1050;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--c-border);
+  background: var(--c-bg-2);
+  color: var(--c-text);
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: var(--sh-raise);
+  transition: border-color var(--t-fast);
+}
+
+.writeup-mobile-toc-toggle:hover { border-color: var(--c-accent); }
+
+.writeup-mobile-toc-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+  background: rgb(0 0 0 / 55%);
+}
+
+.writeup-mobile-toc-overlay.visible { display: block; }
+
+.writeup-mobile-toc-drawer {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1060;
+  max-height: 65vh;
+  overflow-y: auto;
+  padding: var(--s-4) var(--s-4) var(--s-6);
+  background: var(--c-bg-2);
+  border-top: 1px solid var(--c-border);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  box-shadow: 0 -12px 32px rgb(0 0 0 / 45%);
+}
+
+.writeup-mobile-toc-drawer.visible { display: block; }
+
+.writeup-mobile-toc-drawer .wtoc-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s-3);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--c-border-soft);
+}
+
+.writeup-mobile-toc-drawer .wtoc-drawer-title {
+  font-family: var(--f-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-text-3);
+}
+
+.writeup-mobile-toc-drawer .wtoc-drawer-close {
+  width: 2.25rem;
+  height: 2.25rem;
+  background: none;
+  border: 0;
+  border-radius: var(--r-sm);
+  color: var(--c-text-2);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.writeup-mobile-toc-drawer .wtoc-drawer-close:hover { color: var(--c-text); background: var(--c-surface); }
+
+/* ---------- collapsed code blocks ---------- */
+body.writeup-active .post-code-dropdown {
+  margin: var(--s-4) 0;
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--r-md);
+  background: var(--wp-code-bg);
+  overflow: hidden;
+}
+
+body.writeup-active .post-code-dropdown summary {
+  padding: 0.65rem 0.9rem;
+  color: var(--c-text-2);
+  font-family: var(--f-mono);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  user-select: none;
+}
+
+body.writeup-active .post-code-dropdown summary:hover { color: var(--c-text); background: var(--c-bg-2); }
+body.writeup-active .post-code-dropdown[open] summary { border-bottom: 1px solid var(--c-border-soft); }
+body.writeup-active .post-code-dropdown .highlighter-rouge { margin: 0; border: 0 !important; border-radius: 0 !important; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1199px) {
+  body.writeup-active .post-layout { grid-template-columns: minmax(0, 1fr); }
+  .writeup-toc-panel { display: none; }
+
+  .writeup-mobile-toc-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 575px) {
+  body.writeup-active .post-article .content { font-size: 1rem; }
+  body.writeup-active .post-article .content h2 { margin-top: var(--s-6); }
+}

@@ -1,0 +1,10 @@
+{%- comment -%}
+  Minutes to read a document; same formula as read-time.html (180 wpm, minimum 1).
+  Usage: {% include read-minutes.html doc=post %}
+{%- endcomment -%}
+{%- assign _html = include.doc.content -%}
+{%- unless _html contains '<p>' -%}{%- assign _html = _html | markdownify -%}{%- endunless -%}
+{%- assign _words = _html | strip_html | number_of_words: 'auto' -%}
+{%- assign _minutes = _words | divided_by: 180 -%}
+{%- if _minutes < 1 -%}{%- assign _minutes = 1 -%}{%- endif -%}
+{{- _minutes -}}

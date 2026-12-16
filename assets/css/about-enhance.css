@@ -1,0 +1,139 @@
+/* About page: the small CSS cat that sits under "Elsewhere".
+   Layout for the rest of the page lives in journal.css (.ab-*). */
+
+.about-cat {
+  display: flex;
+  margin-top: var(--s-6, 2rem);
+  padding-left: 0.4rem;
+  animation: catFloat 4s ease-in-out infinite;
+}
+
+@keyframes catFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.about-cat__body {
+  position: relative;
+  width: 46px;
+  height: 39px;
+  background: linear-gradient(135deg, #c4b1fc 0%, #a78bfa 100%);
+  border-radius: 50% 50% 46% 46% / 60% 60% 42% 42%;
+}
+
+.about-cat__ears {
+  position: absolute;
+  top: -9px;
+  left: 4px;
+  right: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.about-cat__ear {
+  width: 13px;
+  height: 14px;
+  background: #b9a3fb;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+.about-cat__ear--left { transform: rotate(-8deg); }
+.about-cat__ear--right { transform: rotate(8deg); }
+
+.about-cat__face {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+}
+
+.about-cat__eyes {
+  display: flex;
+  justify-content: center;
+  gap: 11px;
+  margin-bottom: 3px;
+}
+
+.about-cat__eye {
+  width: 9px;
+  height: 9px;
+  background: #17111f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: catBlink 4s ease-in-out infinite;
+}
+.about-cat__eye--right { animation-delay: 0.1s; }
+
+@keyframes catBlink {
+  0%, 42%, 48%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.08); }
+}
+
+.about-cat__pupil {
+  width: 3px;
+  height: 4px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+.about-cat__nose {
+  width: 5px;
+  height: 3.5px;
+  background: #f0abfc;
+  border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+  margin: 0 auto;
+}
+
+.about-cat__mouth {
+  width: 9px;
+  height: 4px;
+  margin: 0 auto;
+  border-bottom: 1.5px solid rgb(23 17 31 / 45%);
+  border-radius: 0 0 50% 50%;
+}
+
+.about-cat__whiskers {
+  position: absolute;
+  top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+}
+.about-cat__whiskers--left { left: 2px; }
+.about-cat__whiskers--right { right: 2px; }
+.about-cat__whiskers span {
+  display: block;
+  width: 12px;
+  height: 1px;
+  background: rgb(23 17 31 / 30%);
+}
+.about-cat__whiskers--left span:nth-child(1),
+.about-cat__whiskers--right span:nth-child(3) { transform: rotate(-12deg); }
+.about-cat__whiskers--left span:nth-child(3),
+.about-cat__whiskers--right span:nth-child(1) { transform: rotate(12deg); }
+
+.about-cat__tail {
+  position: absolute;
+  bottom: 2px;
+  right: -13px;
+  width: 20px;
+  height: 10px;
+  border: 3px solid transparent;
+  border-top-color: #a78bfa;
+  border-radius: 0 50% 0 0;
+  transform-origin: left center;
+  animation: catTailWag 2.5s ease-in-out infinite;
+}
+
+@keyframes catTailWag {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-cat,
+  .about-cat__eye,
+  .about-cat__tail { animation: none !important; }
+}
