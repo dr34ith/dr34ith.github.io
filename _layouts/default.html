@@ -37,6 +37,21 @@ layout: compress
           <!-- panel -->
           {% unless page.layout == 'archives' or page.layout == 'home' or page.layout == 'logs' %}
             <aside aria-label="Panel" id="panel-wrapper" class="col-xl-3 ps-2 text-muted{% if page.layout == 'post' %} post-panel{% endif %}">
+              {% if page.recap_card %}
+                <!-- About only (front matter recap_card: true): TryHackMe Recap 2026 card above Recently Updated -->
+                <div class="panel-recap">
+                  <a href="https://tryhackme.com/recapme-2026/Dreaith?side=blue" target="_blank" rel="noopener noreferrer">
+                    <img
+                      data-plain-img
+                      src="{{ '/assets/img/thm-recap-2026.webp' | relative_url }}"
+                      alt="TryHackMe Recap 2026 for @Dreaith: 182 rooms completed, 365-day longest streak, top system Linux (67 rooms), signature move web application security, peak month January (31 rooms), maturity In the Wild, CVE alter ego Probllama."
+                      width="640"
+                      height="1179"
+                    >
+                    <span class="visually-hidden">(opens in a new tab)</span>
+                  </a>
+                </div>
+              {% endif %}
               <div class="access">
                 {% include_cached update-list.html lang=lang %}
               </div>

@@ -137,3 +137,44 @@
   .about-cat__eye,
   .about-cat__tail { animation: none !important; }
 }
+
+/* TryHackMe Recap 2026 card. From 1200px up it sits in the right panel above
+   "Recently updated" (markup in _layouts/default.html, shown when the page sets
+   recap_card: true). Below 1200px that panel is hidden, so the copy inside the
+   About content shows instead, below "Elsewhere". */
+.ab-recap { margin: var(--s-6, 2rem) auto 0; max-width: 16rem; }
+.ab-recap a,
+.panel-recap a { display: block; border-radius: 1.1rem; transition: transform 0.2s ease; }
+.ab-recap a:hover,
+.panel-recap a:hover { transform: translateY(-3px); }
+.ab-recap img,
+.panel-recap img {
+  display: block; width: 100%; height: auto;
+  border-radius: 1.1rem;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.panel-recap { margin-top: 3rem; }
+#panel-wrapper > .panel-recap + .access { margin-top: 1.5rem; }
+
+@media (min-width: 1200px) {
+  .ab-recap { display: none; }
+}
+
+/* Medium blog card under "What I document" */
+.ab-medium {
+  display: block; margin-top: var(--s-2, 0.5rem);
+  border: 1px solid var(--c-border, #2a2a33); border-radius: var(--r-lg, 0.75rem);
+  overflow: hidden; background: #191919;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.ab-medium:hover { border-color: var(--c-accent, #a78bfa); transform: translateY(-2px); }
+.ab-medium img { display: block; width: 100%; height: auto; }
+.ab-medium__url {
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.55rem 0.85rem;
+  border-top: 1px solid var(--c-border, #2a2a33);
+  font-family: var(--f-mono, monospace); font-size: var(--fs-2xs, 0.75rem);
+  color: var(--c-text-2, #b9b5c6);
+}
+.ab-medium__url i { font-size: 0.7em; }

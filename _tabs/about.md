@@ -3,6 +3,7 @@ layout: page
 icon: fas fa-user-astronaut
 order: 5
 custom_header: true
+recap_card: true
 ---
 
 {%- comment -%}
@@ -32,11 +33,21 @@ custom_header: true
       data-plain-img
       class="ab-intro__portrait"
       src="{{ site.avatar | relative_url }}"
-      alt="Dreaith in a red cap, looking down at a phone"
+      alt="Blue sketch portrait of Dreaith"
       width="512"
       height="512"
     >
   </header>
+
+  <section class="ab-essay" aria-labelledby="ab-goal">
+    <div class="ab-essay__head">
+      <span class="ab-essay__num" aria-hidden="true">00</span>
+      <h2 class="ab-essay__title" id="ab-goal">Current Goal</h2>
+    </div>
+    <p class="ab-essay__text">
+      Pursue blue teaming. My current focus is Development and Defensive Security.
+    </p>
+  </section>
 
   <section class="ab-essay" aria-labelledby="ab-practice">
     <div class="ab-essay__head">
@@ -46,8 +57,7 @@ custom_header: true
     <p class="ab-essay__text">
       Currently working on myself to be more consistent and to believe in
       what I'm capable of. Learning to show up even when motivation decides
-      to take a day off. My current focus is Development and Defensive
-      Security.
+      to take a day off.
     </p>
   </section>
 
@@ -93,6 +103,20 @@ custom_header: true
           {% endfor %}
         </ul>
       {% endif %}
+
+      <h3 class="ab-meta__sub">Medium</h3>
+      <a class="ab-medium" href="https://medium.com/@dreaithBlog" target="_blank" rel="noopener noreferrer">
+        <img
+          data-plain-img
+          src="{{ '/assets/img/medium-profile.webp' | relative_url }}"
+          alt="Dreaith's Medium blog, with the latest post: Forensics Write-Ups from CyLab Academy"
+          width="1198"
+          height="376"
+          loading="lazy"
+        >
+        <span class="ab-medium__url">medium.com/@dreaithBlog <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
     </section>
 
     <section class="ab-meta__col" aria-labelledby="ab-elsewhere">
@@ -118,6 +142,30 @@ custom_header: true
             </a>
           </li>
         {% endif %}
+        <li>
+          <a href="https://tryhackme.com/p/Dreaith" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-user-secret" aria-hidden="true"></i>
+            <span class="ab-links__name">TryHackMe</span>
+            <span class="ab-links__url">tryhackme.com/p/Dreaith</span>
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://tryhackme.com/recapme-2026/Dreaith?side=blue" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-chart-line" aria-hidden="true"></i>
+            <span class="ab-links__name">TryHackMe Recap 2026</span>
+            <span class="ab-links__url">tryhackme.com/recapme-2026/Dreaith</span>
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://profile.hackthebox.com/profile/019cccad-e25a-7200-8be5-6f3646c63d6b" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-cube" aria-hidden="true"></i>
+            <span class="ab-links__name">Hack The Box</span>
+            <span class="ab-links__url">profile.hackthebox.com</span>
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </li>
       </ul>
 
       <div class="about-cat" aria-hidden="true">
@@ -141,6 +189,20 @@ custom_header: true
       </div>
     </section>
   </div>
+
+  <aside class="ab-recap" aria-label="TryHackMe Recap 2026">
+    <a href="https://tryhackme.com/recapme-2026/Dreaith?side=blue" target="_blank" rel="noopener noreferrer">
+      <img
+        data-plain-img
+        src="{{ '/assets/img/thm-recap-2026.webp' | relative_url }}"
+        alt="TryHackMe Recap 2026 for @Dreaith: 182 rooms completed, 365-day longest streak, top system Linux (67 rooms), signature move web application security, peak month January (31 rooms), maturity In the Wild, CVE alter ego Probllama."
+        width="640"
+        height="1179"
+        loading="lazy"
+      >
+      <span class="visually-hidden">(opens in a new tab)</span>
+    </a>
+  </aside>
 
 </div>
 

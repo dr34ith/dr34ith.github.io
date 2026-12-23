@@ -265,6 +265,9 @@ body:has(.logs-article) .logs-article__content pre {
 }
 
 /* ---------- footer of the note ---------- */
+/* The theme gives every <footer> a fixed 96px height; this one holds tags and the
+   Older / All Logs / Newer nav, which stack on phones and would spill into the site footer. */
+.logs-article__footer { height: auto; }
 .logs-footer__line { background: var(--lb-line); }
 .logs-footer__label { color: var(--lb-muted); }
 .logs-footer__tags > i { color: var(--lb-muted); }
@@ -342,6 +345,9 @@ body:has(.logs-article) .logs-toc-mobile-dropdown a { color: #bdb6cf; }
 
 /* ---------- sizing on small screens ---------- */
 @media (max-width: 768px) {
+  /* the theme pulls code blocks 1rem past the text on phones; log notes have less
+     side padding than posts, so that pushed them off-screen. Keep them in the column. */
+  body:has(.logs-article) .logs-article__content div[class^='language-'] { margin-left: 0; margin-right: 0; }
   .logs-article__title { font-size: 2rem; }
   body:has(.logs-article) .logs-article__content,
   body:has(.logs-article) .logs-article__content p,

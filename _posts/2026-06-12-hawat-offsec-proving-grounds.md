@@ -7,6 +7,7 @@ tags: [OffSec, Web, SQLi, Enumeration]
 platform: OffSec Proving Grounds
 difficulty: Hard
 author: dreaith
+hidden: true
 ---
 
 Hawat is rated **Easy** by OffSec but **Very Hard** by the community, and after working through it I understand why. The box runs three separate web apps, and the vulnerable endpoint returns exactly the same page no matter what you send it. So the usual signs of SQL injection (errors, changed results, broken pages) never show up. The only way to spot it is by timing the response.

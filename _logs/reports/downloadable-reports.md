@@ -1,6 +1,6 @@
 ---
 title: PortSwigger Labs
-date: 2026-11-09
+date: 2026-03-01
 tags: [portswigger, pentest, report, websecurity]
 category: reports
 categoryLabel: Reports

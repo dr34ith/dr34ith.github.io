@@ -139,9 +139,20 @@
   {% endif %}
 
   <!-- Shared design tokens (custom properties only; no visual effect on their own) -->
-  <link rel="stylesheet" href="{{ '/assets/css/design-tokens.css' | relative_url }}">
+  {%- comment -%} ?v= changes on every build so browsers never keep a stale copy {%- endcomment -%}
+  {% assign css_v = site.time | date: '%s' %}
+  <link rel="stylesheet" href="{{ '/assets/css/design-tokens.css' | relative_url }}?v={{ css_v }}">
   {% if page.layout == 'landing' %}
-    <link rel="stylesheet" href="{{ '/assets/css/landing.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/landing.css' | relative_url }}?v={{ css_v }}">
+  {% endif %}
+
+  {%- comment -%}
+    The theme paints the page navy (#0a1230) for the starry sky, but Writeups, Logs,
+    Archives and posts are plain charcoal, set by journal.css at the end of <body>.
+    Without this, every page switch flashes navy until journal.css loads.
+  {%- endcomment -%}
+  {% if page.layout == 'home' or page.layout == 'logs' or page.layout == 'log' or page.layout == 'archives' or page.layout == 'post' %}
+    <style>html, body { background: #101014 !important; }</style>
   {% endif %}
 
   {% include metadata-hook.html %}

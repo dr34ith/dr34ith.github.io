@@ -30,6 +30,30 @@ body.dl {
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
+/* Starry sky (starry-sky.js/.css): the canvas and its dark scrim sit at z-index 0,
+   so lift the page above them. The sky's own navy shows while it fades in. */
+body.dl[data-starry-glow] { background: transparent; }
+/* Homepage only: a darker scrim than About's, so the sky is just faintly visible. */
+body.dl[data-starry-glow]::after {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(5, 8, 25, 0.8) 30%, rgba(5, 8, 25, 0.95) 100%),
+    rgba(5, 8, 25, 0.6);
+}
+html:has(body.dl[data-starry-glow]) { background: #0a1230; }
+/* (the header is already sticky with z-index 50, the skip link absolute) */
+body.dl > main,
+body.dl > .dl-footer { position: relative; z-index: 1; }
+body.dl[data-starry-glow] .dl-footer { background: rgba(16, 16, 20, 0.72); }
+/* Keep the hero text readable over the bright swirls: a soft dark haze
+   behind the intro plus a faint text shadow. */
+body.dl[data-starry-glow] .dl-hero__intro { position: relative; isolation: isolate; }
+body.dl[data-starry-glow] .dl-hero__intro::before {
+  content: ""; position: absolute; inset: -3rem -4rem; z-index: -1;
+  background: radial-gradient(ellipse at 45% 50%, rgba(6, 9, 28, 0.82) 0%, rgba(6, 9, 28, 0.6) 45%, rgba(6, 9, 28, 0) 72%);
+  pointer-events: none;
+}
+body.dl[data-starry-glow] .dl-hero__intro :where(p, h1) { text-shadow: 0 1px 14px rgba(6, 9, 28, 0.9); }
+body.dl[data-starry-glow] .dl-hero__desc { color: #c9c5d6; }
 .dl :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; }
 .dl :where(h1, h2, h3, h4) {
   color: var(--c-text);
@@ -154,6 +178,8 @@ body.dl {
 /* ---------- 4. Hero ---------- */
 /* The hero is the whole homepage: it fills the first screen so the footer starts below the fold. */
 .dl-hero {
+  /* the text haze (.dl-hero__intro::before) reaches 4rem past the text; don't let it widen the page on phones */
+  overflow-x: clip;
   display: grid; align-content: center;
   min-height: calc(100vh - var(--header-h));
   min-height: calc(100svh - var(--header-h));
@@ -161,7 +187,14 @@ body.dl {
 }
 .dl-hero__grid {
   display: grid; align-items: center; gap: var(--s-8);
-  grid-template-columns: minmax(0, 1fr) minmax(14rem, 19rem);
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
+}
+/* Right column: sketch portrait (background removed); the cropped bottom edge fades out. */
+.dl-hero__art { justify-self: end; width: 100%; }
+.dl-pfp {
+  width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
 }
 
 .dl-prompt {
@@ -177,7 +210,17 @@ body.dl {
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.005em;
+  color: var(--c-accent);
 }
+/* Violet marker highlight, like .dl-mark. While typing it sits on the typed span
+   (first child, added by typewriter.js) so the band grows with the text; without
+   JS or with reduced motion it sits on the plain title. */
+.dl-hero__title[aria-label] > span:first-child,
+.dl-hero__title:not([aria-label]) {
+  background: linear-gradient(transparent 58%, rgba(167, 139, 250, 0.28) 58%, rgba(167, 139, 250, 0.28) 94%, transparent 94%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.dl-hero__title:not([aria-label]) { width: fit-content; }
 /* typewriter caret: block cursor matching the shell prompt above the title */
 .tw-caret {
   display: inline-block;
@@ -212,62 +255,6 @@ body.dl {
 }
 .dl-hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
 
-
-.dl-hero__portrait {
-  position: relative;
-  isolation: isolate;
-  justify-self: end;
-  width: 100%;
-  padding: var(--s-2);
-  border-radius: var(--r-lg);
-}
-/* The card surface is a layer of its own so the splashes can sit behind it
-   without painting over the caption. */
-.dl-hero__portrait::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  border: 1px solid var(--c-border);
-  border-radius: inherit;
-  background: var(--c-bg-2);
-}
-/* Pixel paint splashes peeking out from behind the picture. */
-.dl-splash {
-  position: absolute; z-index: -2;
-  pointer-events: none;
-  color: var(--c-red);
-}
-.dl-splash--a { width: 62%; left: -24%; bottom: -20%; opacity: 0.85; }
-.dl-splash--b { width: 34%; right: -13%; top: -12%; color: var(--c-accent); opacity: 0.7; transform: rotate(90deg); }
-
-/* Profile picture: pixel art by default, the real photo fades in on hover. */
-.dl-pfp {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: calc(var(--r-lg) - var(--s-2));
-}
-.dl-pfp img {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%; object-fit: cover;
-}
-.dl-pfp__pixel { image-rendering: pixelated; z-index: 1; transition: opacity 0.35s ease; }
-.dl-hero__portrait:hover .dl-pfp__pixel { opacity: 0; }
-
-/* Pixel corner brackets, drawn in the same red as the cap. */
-.dl-pfp::before,
-.dl-pfp::after {
-  content: ""; position: absolute; z-index: 2; width: 14px; height: 14px;
-  pointer-events: none;
-}
-.dl-pfp::before { top: 8px; left: 8px; border-top: 4px solid var(--c-red); border-left: 4px solid var(--c-red); }
-.dl-pfp::after { right: 8px; bottom: 8px; border-right: 4px solid var(--c-red); border-bottom: 4px solid var(--c-red); }
-
-.dl-pfp__cap {
-  display: flex; justify-content: space-between;
-  padding: var(--s-2) var(--s-1) 0;
-  font-family: var(--f-mono); font-size: var(--fs-xs);
-  color: var(--c-text-3);
-}
-
 /* ---------- 5. Footer ---------- */
 .dl-footer {
   height: auto;           /* Chirpy gives every <footer> a fixed height */
@@ -278,34 +265,19 @@ body.dl {
   color: var(--c-text-2);
   font-size: var(--fs-sm);
 }
-.dl-footer__grid {
-  display: grid; gap: var(--s-7);
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
-  padding-block: var(--s-8) var(--s-7);
-}
-.dl-footer__about p { max-width: 28rem; margin-top: var(--s-4); text-align: left; }
-.dl-footer__label {
-  margin-bottom: var(--s-4);
-  color: var(--c-text);
-  font: 500 var(--fs-2xs) / 1 var(--f-mono);
-  letter-spacing: 0.12em; text-transform: uppercase;
-}
-.dl-footer__col ul { display: grid; gap: var(--s-3); }
-.dl-footer__col a { color: var(--c-text-2); transition: color var(--t-fast); }
-.dl-footer__col a:hover { color: var(--c-text); text-decoration: underline; text-underline-offset: 0.25em; }
 .dl-footer__base {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-3);
   padding-block: var(--s-5);
-  border-top: 1px solid var(--c-border);
   color: var(--c-text-3);
   font: 400 var(--fs-2xs) / 1.5 var(--f-mono);
 }
+.dl-footer__social { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-2); }
+.dl-footer__label { color: var(--c-text); letter-spacing: 0.12em; text-transform: uppercase; }
+.dl-footer__links { display: flex; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+.dl-footer__links a { color: var(--c-text-2); transition: color var(--t-fast); }
+.dl-footer__links a:hover { color: var(--c-text); text-decoration: underline; text-underline-offset: 0.25em; }
 
 /* ---------- 6. Responsive ---------- */
-@media (max-width: 64rem) {
-  .dl-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem); gap: var(--s-6); }
-}
-
 @media (max-width: 48rem) {
   /* header: collapsible menu */
   .dl-js .dl-menu-btn {
@@ -354,24 +326,12 @@ body.dl {
   }
   .dl-nav__ext-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
 
-  /* hero: the portrait becomes a small avatar above the intro */
+  /* hero: the portrait drops below the text */
+  .dl-hero__grid { grid-template-columns: 1fr; gap: var(--s-6); }
+  .dl-hero__art { justify-self: center; max-width: 16rem; }
   .dl-hero { padding-top: var(--s-7); }
-  .dl-hero__grid { grid-template-columns: 1fr; gap: var(--s-5); }
-  .dl-hero__portrait {
-    order: -1; justify-self: start;
-    width: 4rem; padding: 3px;
-    border-radius: 50%;
-  }
-  .dl-pfp { border-radius: 50%; }
-  .dl-pfp::before, .dl-pfp::after, .dl-pfp__cap { display: none; }
-  .dl-splash--a { width: 60%; left: auto; bottom: auto; right: -32%; top: -22%; }
-  .dl-splash--b { display: none; }
   .dl-prompt { margin-bottom: var(--s-4); }
   .dl-hero__actions .dl-btn { flex: 1 1 auto; justify-content: center; }
-
-
-  .dl-footer__grid { grid-template-columns: 1fr 1fr; gap: var(--s-6); padding-block: var(--s-7) var(--s-6); }
-  .dl-footer__about { grid-column: 1 / -1; }
 }
 
 @media (max-width: 30rem) {
